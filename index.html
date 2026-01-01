@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Validación de documentos académicos electrónicos</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f4f4f4;
+}
+
+.contenedor{
+  max-width:420px;
+  margin:20px auto;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+  overflow:hidden;
+}
+
+/* ENCABEZADO */
+.encabezado img{
+  width:100%;
+  display:block;
+}
+
+/* CONTENIDO */
+.contenido{
+  padding:20px;
+}
+
+h1{
+  font-size:20px;
+  margin:10px 0;
+  color:#333;
+}
+
+h2{
+  font-size:24px;
+  margin:15px 0;
+  color:#000;
+}
+
+label{
+  font-size:13px;
+  color:#666;
+}
+
+.campo{
+  border:1px solid #ccc;
+  border-radius:10px;
+  padding:12px;
+  margin:8px 0 16px 0;
+  font-size:15px;
+}
+
+/* PALOMITA VERDE (CORREGIDA) */
+.validacion{
+  display:flex;
+  justify-content:center;
+  margin:20px 0;
+}
+
+.check{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  border:6px solid #4CAF50;
+  position:relative;
+}
+
+.check::after{
+  content:"";
+  position:absolute;
+  left:18px;
+  top:20px;
+  width:14px;
+  height:24px;
+  border-right:6px solid #4CAF50;
+  border-bottom:6px solid #4CAF50;
+  transform:rotate(45deg);
+}
+
+/* PIE */
+.pie img{
+  width:100%;
+  display:block;
+}
+
+.texto-pie{
+  text-align:center;
+  font-size:12px;
+  color:#666;
+  padding:10px 15px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <!-- ENCABEZADO -->
+  <div class="encabezado">
+    <img src="https://i.imgur.com/jgjXhuV.jpeg" alt="Encabezado">
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="contenido">
+
+    <h1>Sistema de Información y Gestión Educativa</h1>
+    <h2>Validación de documentos académicos electrónicos</h2>
+
+    <label>NOMBRE</label>
+    <div class="campo" id="nombre"></div>
+
+    <label>CURP</label>
+    <div class="campo" id="curp"></div>
+
+    <label>DOCUMENTO</label>
+    <div class="campo">Diplomado en línea (300 horas)</div>
+
+    <label>FECHA</label>
+    <div class="campo">13 de mayo de 2024</div>
+
+    <!-- PALOMITA -->
+    <div class="validacion">
+      <div class="check"></div>
+    </div>
+
+  </div>
+
+  <!-- PIE -->
+  <div class="pie">
+    <img src="https://i.imgur.com/8UTuFKj.jpeg" alt="Pie">
+  </div>
+
+  <div class="texto-pie">
+    Sistema Electrónico Estatal del Estado de Coahuila<br>
+    Es una fuente de inteligencia anticorrupción para la construcción de información.
+  </div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("nombre").textContent =
+  (params.get("nombre") || "").replace(/\+/g," ");
+
+document.getElementById("curp").textContent =
+  params.get("curp") || "";
+</script>
+
+</body>
+</html>
